@@ -45,15 +45,16 @@ public class DocPrintActivity extends BaseActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         Button btnPreview = secondaryButton("👁 预览并打印");
-        btnPreview.setTopMargin(dp(10));
         btnPreview.setOnClickListener(v -> {
             if (pages.isEmpty()) { toast("请先选择文档"); return; }
             PreviewActivity.pages = new ArrayList<>(pages);
             PreviewActivity.jobName = "文档打印";
             startActivity(new Intent(this, PreviewActivity.class));
         });
-        root.addView(btnPreview, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        previewParams.topMargin = dp(10);
+        root.addView(btnPreview, previewParams);
     }
 
     private void pickFile() {

@@ -95,10 +95,17 @@ public class PhotoPrintActivity extends BaseActivity {
         return tv;
     }
 
-    private SeekBar seekBar(SeekBar.OnSeekBarChangeListener listener) {
+    @FunctionalInterface
+    private interface ProgressListener { void onChanged(int value); }
+
+    private SeekBar seekBar(ProgressListener listener) {
         SeekBar sb = new SeekBar(this);
         sb.setMax(200);
-        sb.setOnSeekBarChangeListener(listener);
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar s, int v, boolean f) { listener.onChanged(v); }
+            @Override public void onStartTrackingTouch(SeekBar s) {}
+            @Override public void onStopTrackingTouch(SeekBar s) {}
+        });
         return sb;
     }
 

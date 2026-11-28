@@ -86,7 +86,6 @@ public class PreviewActivity extends BaseActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         Button btnPdf = secondaryButton("📄 导出 PDF 文件");
-        btnPdf.setTopMargin(dp(10));
         btnPdf.setOnClickListener(v -> {
             try {
                 File f = PrintHelper.exportPdf(this, pages, jobName);
@@ -95,8 +94,10 @@ public class PreviewActivity extends BaseActivity {
                 toast("导出失败：" + e.getMessage());
             }
         });
-        actions.addView(btnPdf, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams pdfParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pdfParams.topMargin = dp(10);
+        actions.addView(btnPdf, pdfParams);
         root.addView(actions);
 
         render();

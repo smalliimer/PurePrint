@@ -9,8 +9,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.List;
-
 /** 打印设置：纸张、方向、边距、系统打印服务状态 */
 public class PrintSettingsActivity extends BaseActivity {
 
@@ -106,13 +104,13 @@ public class PrintSettingsActivity extends BaseActivity {
         if (service != null) {
             try {
                 PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
-                List<?> services = pm == null ? null : pm.getPrintServices();
-                int count = services == null ? 0 : services.size();
-                service.setText(count > 0
-                        ? "检测到 " + count + " 个打印服务，打印时可直接选择。"
-                        : "未检测到打印服务，仍可导出 PDF 后自行打印。");
+                if (pm != null) {
+                    service.setText("系统打印服务可用。打印时可直接在对话框中选择打印机或保存为 PDF。");
+                } else {
+                    service.setText("未检测到系统打印服务，仍可导出 PDF 后自行打印。");
+                }
             } catch (Exception e) {
-                service.setText("打印服务状态获取失败，可在打印对话框中配置。");
+                service.setText("打印服务状态检测失败，可在打印对话框中配置。");
             }
         }
     }

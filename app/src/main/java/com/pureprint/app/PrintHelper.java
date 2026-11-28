@@ -143,10 +143,24 @@ public final class PrintHelper {
             callback.onLayoutFinished(info, true);
         }
 
+        /** API 33 以下使用的旧方法 */
         @Override
         public void onDraw(PageRange[] pages, ParcelFileDescriptor fd,
                            PrintAttributes attributes, CancellationSignal cancellationSignal,
                            WriteResultCallback callback) {
+            writePages(pages, fd, cancellationSignal, callback);
+        }
+
+        /** API 33 及以上使用的新方法 */
+        @Override
+        public void onWrite(PageRange[] pages, ParcelFileDescriptor fd,
+                            CancellationSignal cancellationSignal, WriteResultCallback callback) {
+            writePages(pages, fd, cancellationSignal, callback);
+        }
+
+        /** 实际写入 PDF 内容 */
+        private void writePages(PageRange[] pages, ParcelFileDescriptor fd,
+                                CancellationSignal cancellationSignal, WriteResultCallback callback) {
             if (cancellationSignal.isCanceled()) {
                 callback.onWriteCancelled();
                 return;
