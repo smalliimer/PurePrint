@@ -10,6 +10,7 @@ public final class PrintSettings {
     private static final String KEY_PAPER = "paper";
     private static final String KEY_LANDSCAPE = "landscape";
     private static final String KEY_MARGIN = "margin";
+    private static final String KEY_COLOR = "color";
 
     private PrintSettings() {}
 
@@ -51,5 +52,14 @@ public final class PrintSettings {
 
     public static PrintAttributes.Margins getMargins(Context c) {
         return new PrintAttributes.Margins(100000, 100000, 100000, 100000); // 约 10mm
+    }
+
+    /** 彩色模式（远程打印到盒子时作为 color 参数） */
+    public static boolean getColorMode(Context c) {
+        return prefs(c).getBoolean(KEY_COLOR, true);
+    }
+
+    public static void setColorMode(Context c, boolean color) {
+        prefs(c).edit().putBoolean(KEY_COLOR, color).apply();
     }
 }

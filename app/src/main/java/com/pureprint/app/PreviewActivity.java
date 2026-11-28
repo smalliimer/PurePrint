@@ -1,8 +1,8 @@
 package com.pureprint.app;
 
+import android.app.AlertDialog;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.ViewGroup;
@@ -85,6 +85,13 @@ public class PreviewActivity extends BaseActivity {
         actions.addView(btnPrint, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        Button btnBox = primaryButton("📡 远程打印到打印盒子");
+        btnBox.setOnClickListener(v -> sendToBox());
+        LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        boxParams.topMargin = dp(10);
+        actions.addView(btnBox, boxParams);
+
         Button btnPdf = secondaryButton("📄 导出 PDF 文件");
         btnPdf.setOnClickListener(v -> {
             try {
@@ -101,6 +108,54 @@ public class PreviewActivity extends BaseActivity {
         root.addView(actions);
 
         render();
+    }
+
+    private void sendToBox() {
+        final List<BoxDevice> boxes = BoxStore.load(this);
+        if (boxes.isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("尚未添加打印盒子")
+                    .setMessage("请先在首页「打印盒子」中添加或扫描盒子，支持局域网 IP 与外网域名。")
+                    .setPositiveButton("去添加", (d, w) -> startActivity(new android.content.Intent(this, BoxActivity.class)))
+                    .setNegativeButton("取消", null)
+                    .show();
+            return;
+        }
+        CharSequence[] names = new CharSequence[boxes.size()];
+        for (int i = 0; i < boxes.size(); i++) {
+            names[i] = (boxes.get(i).isDefault ? "[默认] " : "") + boxes.get(i).getDisplay();
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("选择打印盒子")
+                .setItems(names, (d, which) -> submitToBox(boxes.get(which)))
+                .show();
+    }
+
+    private void submitToBox(final BoxDevice box) {
+        toast("正在生成 PDF 并发送到 " + box.name + " ...");
+        new Thread(() -> {
+            try {
+                File pdf = PrintHelper.exportPdf(this, pages, "box_job_" + System.currentTimeMillis());
+                boolean color = PrintSettings.getColorMode(this);
+                final BoxClient.Result r = BoxClient.submitPrint(box, pdf,
+                        1, PrintSettings.getPaperName(this), color, 8000);
+                runOnUiThread(() -> {
+                    if (r.ok) {
+                        new AlertDialog.Builder(this)
+                                .setTitle("✓ 发送成功")
+                                .setMessage("任务已提交到「" + box.name + "」" +
+                                        (box.address.contains(".") && !box.address.startsWith("192.168")
+                                                ? "\n（外网远程打印）" : "\n（局域网打印）"))
+                                .setPositiveButton("好的", null)
+                                .show();
+                    } else {
+                        toast("发送失败：" + r.message);
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> toast("发送失败：" + e.getMessage()));
+            }
+        }).start();
     }
 
     private void render() {

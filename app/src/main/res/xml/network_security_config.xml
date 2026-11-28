@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 打印盒子多为局域网 HTTP 服务，允许明文流量以连接用户自建设备 -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

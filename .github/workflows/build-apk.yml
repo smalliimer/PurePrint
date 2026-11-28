@@ -29,9 +29,12 @@ jobs:
       - name: Verify APK
         run: ls -lh app/build/outputs/apk/debug/
 
+      - name: Rename APK with version
+        run: cp app/build/outputs/apk/debug/app-debug.apk PurePrint-v1.1.0.apk
+
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: PurePrint-v1.0.0-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: PurePrint-v1.1.0-apk
+          path: PurePrint-v1.1.0.apk
           if-no-files-found: error

@@ -17,7 +17,7 @@ public class MainActivity extends BaseActivity {
 
     private static final String[] TITLES = {
             "文档打印", "照片打印", "文字速印",
-            "文档校正", "学习模板", "打印设置"
+            "文档校正", "学习模板", "打印盒子", "打印设置"
     };
     private static final String[] DESCS = {
             "PDF / Word / Excel / PPT / 图片",
@@ -25,12 +25,14 @@ public class MainActivity extends BaseActivity {
             "输入文字，自定义字号排版",
             "拍照梯形校正，还原文档",
             "田字格 · 课程表 · 稿纸",
+            "局域网 / 外网远程打印",
             "纸张 · 方向 · 打印服务"
     };
-    private static final String[] ICONS = {"📄", "🖼️", "✏️", "🔍", "📐", "⚙️"};
+    private static final String[] ICONS = {"📄", "🖼️", "✏️", "🔍", "📐", "📡", "⚙️"};
     private static final Class<?>[] TARGETS = {
             DocPrintActivity.class, PhotoPrintActivity.class, TextPrintActivity.class,
-            ScanCorrectActivity.class, TemplateActivity.class, PrintSettingsActivity.class
+            ScanCorrectActivity.class, TemplateActivity.class, BoxActivity.class,
+            PrintSettingsActivity.class
     };
 
     @Override
