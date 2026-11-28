@@ -143,8 +143,8 @@ public final class PrintHelper {
             callback.onLayoutFinished(info, true);
         }
 
-        /** API 33 以下使用的旧方法 */
-        @Override
+        /** 兼容 API 33 以下设备：保留 onDraw 实现（新版 SDK 已移除此方法，故不加 @Override） */
+        @SuppressWarnings("deprecation")
         public void onDraw(PageRange[] pages, ParcelFileDescriptor fd,
                            PrintAttributes attributes, CancellationSignal cancellationSignal,
                            WriteResultCallback callback) {
