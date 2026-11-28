@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">纯净打印</string>
+    <string name="slogan">无广告 · 无会员 · 基础打印全免费</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_settings">设置</string>
+    <string name="feat_doc">文档打印</string>
+    <string name="feat_doc_desc">PDF / Word / Excel / PPT / 图片</string>
+    <string name="feat_photo">照片打印</string>
+    <string name="feat_photo_desc">裁剪 · 亮度对比度 · 多张排版</string>
+    <string name="feat_text">文字速印</string>
+    <string name="feat_text_desc">输入文字，自定义字号排版</string>
+    <string name="feat_scan">文档校正</string>
+    <string name="feat_scan_desc">拍照梯形校正，还原规整文档</string>
+    <string name="feat_template">学习模板</string>
+    <string name="feat_template_desc">田字格 · 课程表 · 计划表 · 稿纸</string>
+    <string name="feat_settings">打印设置</string>
+    <string name="feat_settings_desc">纸张 · 方向 · 边距 · 打印服务</string>
+    <string name="btn_print">打印 / 导出 PDF</string>
+    <string name="btn_preview">预览</string>
+    <string name="btn_clear">清空</string>
+    <string name="btn_add">添加文件</string>
+    <string name="tip_no_printer">未检测到打印服务，仍可导出 PDF 后自行打印</string>
+</resources>
